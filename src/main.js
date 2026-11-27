@@ -8,3 +8,6 @@ const API_BASE = 'https://www.themealdb.com/api/json/v1/1/';
 const api = new MealApi(API_BASE);
 
 /* TODO útfæra rest */
+const searcher = new MealSearcher(api, document.querySelector(".meal-searcher"));
+const id = new URLSearchParams(window.location.search).get("id");
+searcher.render(id);
